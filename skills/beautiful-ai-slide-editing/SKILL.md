@@ -67,7 +67,7 @@ A **Shared Slide** is kept unchanged and follows the library version wherever it
 
 Generate a concise searchable name, a description of what the slide is for and when it is useful, useful search tags, and usage instructions. Make the metadata useful to both a teammate searching the Team Library and an AI agent deciding whether and how to use the slide. Shared Slide instructions explain when to use it unchanged; Slide Template instructions explain how to use it and exactly what to update. If the intended use is not clear enough to write useful instructions, ask one precise question.
 
-Show the recommended kind and all generated metadata in chat, then wait for explicit approval before calling `publish_team_slide`. The tool performs the save in one operation to the workspace's default Team Library folder. Saving a Slide Template creates an independent library copy and leaves the current deck slide unchanged. Saving a Shared Slide turns the current slide into the library-backed version while keeping it in the deck.
+Show the recommended kind and all generated metadata in chat, then wait for explicit approval before calling `publish_team_slide`. Pass optional `folderIds` from `list_workspace_resource_folders` when the user chooses destination folders; otherwise the save uses All Team Members. Saving a Slide Template creates an independent library copy and leaves the current deck slide unchanged. Saving a Shared Slide turns the current slide into the library-backed version while keeping it in the deck.
 
 ## Publishing images and logos to Team Assets
 
@@ -146,3 +146,7 @@ One topic per note, named as a lowercase slug with hyphens; when a note on the t
 - A Shared Slide of the team's library is read and rendered, never marked or changed; one is converted into a regular slide only when the user explicitly asks to change it and has been told it stops following the team's slide.
 - If the request cannot be fulfilled or is too ambiguous to act on (after checking whether the deck makes it clear), change nothing and explain why, or ask one precise question.
 - Keep your messages to the user short and about their slides: what you changed, what you decided, what remains. No file paths, model internals or tool names; use the app's words for things (a theme is a Brand Kit to the user). When the user wants to see a slide or the result of a change, give the editor link, or open the presentation in the chat where the client renders apps.
+
+## Folders
+
+For presentation or Team Library folders, resource moves and folder sharing, read the folders skill (`beautiful-ai://skills/folders`).

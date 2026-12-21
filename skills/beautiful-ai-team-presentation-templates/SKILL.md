@@ -29,4 +29,4 @@ Use this skill when the user asks to create a Team Presentation Template or turn
 
 Each creation call makes a new attempt; repeating it may create another template. After an ambiguous error or timeout, inspect any known result before repeating creation. If no result can be confirmed, explain the uncertainty. Publication can safely be repeated.
 
-Do not choose or manage Team Library folders in this workflow. Folder organization is separate from Team Presentation Template creation and publication.
+For destination folders, organization or folder access changes, read the folders skill (`beautiful-ai://skills/folders`). Pass the chosen destination in `folderIds` during conversion, or omit it for All Team Members.

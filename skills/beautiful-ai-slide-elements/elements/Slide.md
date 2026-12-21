@@ -92,6 +92,8 @@ A `textlist` slide with a top header, a left image tray and the default (theme) 
   empty `{ "elements": [] }` is created automatically.
 - Stored examples carry `layout` keys the renderer ignores (`showAttribution`, `showElementTitle`,
   `showHeader`) and sometimes a `layout` or `elementTitle` key inside `states[0]`: never copy them.
+- `slide_notes` is rendered as HTML, not plain text or Markdown: raw newlines collapse to spaces. Use `<ul><li>`
+  (with `<b>` lead-ins) instead of literal `•` bullets, and `<p>` / `<br>` for paragraphs (see `slide_notes` below).
 
 ## Rules and limits
 
@@ -151,7 +153,7 @@ Top-level fields:
 | `hasBeenEdited` | boolean | write `true` | When `false` and the theme defines a default slide for this `template_id` (`theme.defaultSlides`), the renderer replaces your whole model with the theme's default slide. |
 | `animations` | object | optional, default `{}` | Per-element animation settings; not covered by this skill. Leave absent. |
 | `metadata` | object | optional | Generation bookkeeping (`isGenerating`, `slidePrompt`, `generateError`, `wasAiGenerated`, `needsLayoutProcessing`). A slide whose `template_id` is `"ai-generation"` is a placeholder: it renders a "Generating slide..." screen (an error screen when `generateError` is set), and the slide navigator shows it as generating, without a thumbnail, while `isGenerating` is `true`. The presentation building skill starts a new deck with such placeholders and fills each with `update_slide`, sending `metadata` with `isGenerating: false`. |
-| `slide_notes` | string | optional | Speaker notes; not rendered on the canvas. |
+| `slide_notes` | string | optional | Speaker notes; not rendered on the canvas. Rendered as HTML (not plain text or Markdown; raw newlines collapse to spaces). Use supported tags: `<ul><li>` / `<ol><li>` for lists, `<b>` / `<i>` / `<u>` for emphasis, `<p>` / `<br>` for paragraphs, `<h1>` / `<h2>` for headings, and `<a href="...">` for links. Prefer `<ul><li>` with `<b>` lead-ins over literal `•` bullets. |
 | server fields | | `id`, `presentationId`, `createdAt`, `createdBy`, `modifiedAt`, `modifiedBy`, `_changeId`, `_id` | Set by the server; `create_slide` / `update_slide` strip them. Never author. |
 | `libraryItemId` | string | only in stored slides | Makes the slide a Shared Slide: a pointer to a slide of the team's library, whose content it shows (`get_slide` returns that content); set by the app and by `create_slide` with a `sharedSlideId`, never through a model (`create_slide` strips it). Such a slide is read and rendered, never marked or changed (see "Shared Slides" in the slide editing skill). Only when the user explicitly asks to change it in their deck: `update_slide` with `libraryItemId: null` converts it into a regular slide owning a copy of the content (it stops following the team's slide; tell the user first), applying the other fields sent on top. A slide whose `libraryItemId` is its own id is the library slide itself and cannot be converted: in that same case, add a regular slide from its model with `create_slide` and remove it with `update_presentation`. Never author a value. |
 | deck fields | | `isSkipped`, `advanceOn`, `advanceDelay`, `assignedUser`, `isGallerySlide`, `sharedModel`, `assets`, `timeline` (legacy), `clientId` | Presentation / editor bookkeeping found in stored slides. Never author. |
